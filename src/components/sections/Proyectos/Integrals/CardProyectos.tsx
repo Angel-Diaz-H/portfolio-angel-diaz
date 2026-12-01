@@ -33,7 +33,8 @@ export const CardProyectos = ({
   return (
     <Card
       borderAnimation
-      className={clickable ? "h-72 cursor-pointer" : "h-84"}
+      className={clickable ? "h-full cursor-pointer" : "h-full"}
+      innerClassName="gap-0 overflow-hidden py-0"
       {...(clickable && {
         role: "button",
         tabIndex: 0,
@@ -50,16 +51,22 @@ export const CardProyectos = ({
         },
       })}
     >
-      <CardContent className="flex h-full flex-col gap-3 py-0">
-        <div className="bg-primary/10 h-16 w-full shrink-0 overflow-hidden rounded-3xl">
-          <img
-            src={img}
-            alt={`Portada de ${title}`}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover"
-          />
-        </div>
+      {/* Preview a sangre: ocupa todo el ancho y las esquinas superiores de la card. */}
+      <div className="bg-primary/10 relative h-40 w-full shrink-0 overflow-hidden">
+        <img
+          src={img}
+          alt={`Portada de ${title}`}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+        />
+        {/* Franja translúcida del color principal para unificar las portadas. */}
+        <div
+          aria-hidden="true"
+          className="from-primary/55 via-primary/25 pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t via-45% to-transparent"
+        />
+      </div>
+      <CardContent className="flex flex-1 flex-col gap-3 px-5 pt-4 pb-5">
         <div className="flex min-h-0 flex-1 flex-col gap-3">
           <div className="grid gap-1">
             <p

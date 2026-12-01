@@ -3,9 +3,16 @@ import { cn } from "@/lib/utils";
 
 export interface CardProps extends React.ComponentProps<"div"> {
   borderAnimation?: boolean;
+  /** Clases extra para la superficie interna cuando `borderAnimation` está activo. */
+  innerClassName?: string;
 }
 
-function Card({ className, borderAnimation, ...props }: CardProps) {
+function Card({
+  className,
+  borderAnimation,
+  innerClassName,
+  ...props
+}: CardProps) {
   if (borderAnimation) {
     return (
       <div
@@ -20,7 +27,10 @@ function Card({ className, borderAnimation, ...props }: CardProps) {
         <div
           data-slot="card"
           // Cambiamos h-full por flex-1 para que rellene el contenedor milimétricamente
-          className="bg-card text-card-foreground relative z-10 flex w-full flex-1 flex-col gap-6 rounded-[23px] border-none py-6 shadow-sm"
+          className={cn(
+            "bg-card text-card-foreground relative z-10 flex w-full flex-1 flex-col gap-6 rounded-[23px] border-none py-6 shadow-sm",
+            innerClassName,
+          )}
           {...props}
         />
       </div>

@@ -45,7 +45,7 @@ export const Hero = () => {
         <div className="bg-primary/20 absolute -inset-1 rounded-full opacity-50 blur-lg"></div>
 
         <img
-          className="relative h-64 w-64 transform rounded-full object-cover shadow-xl transition-all duration-500 md:h-80 md:w-80 lg:h-100 lg:w-100"
+          className="relative h-48 w-48 transform rounded-full object-cover shadow-xl transition-all duration-500 md:h-52 md:w-52 lg:h-72 lg:w-72"
           src={avatar.src}
           alt={avatar.alt}
         />

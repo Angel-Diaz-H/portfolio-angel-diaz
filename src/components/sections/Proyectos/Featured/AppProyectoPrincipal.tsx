@@ -31,6 +31,7 @@ export const AppProyectoPrincipal = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [dialogStartIndex, setDialogStartIndex] = useState(0);
+  const [dialogImageIndex, setDialogImageIndex] = useState(0);
 
   // El carrusel principal es la fuente de verdad del índice actual.
   useEffect(() => {
@@ -44,6 +45,19 @@ export const AppProyectoPrincipal = () => {
       mainApi.off("select", sync);
     };
   }, [mainApi]);
+
+  // Índice visible dentro del diálogo, para mostrar su descripción.
+  useEffect(() => {
+    if (!dialogApi) return;
+
+    const sync = () => setDialogImageIndex(dialogApi.selectedScrollSnap());
+
+    sync();
+    dialogApi.on("select", sync);
+    return () => {
+      dialogApi.off("select", sync);
+    };
+  }, [dialogApi]);
 
   useEffect(() => {
     if (!isOpen || !dialogApi) return;
@@ -64,6 +78,7 @@ export const AppProyectoPrincipal = () => {
   const openGallery = (index: number) => {
     // Se congela el índice inicial para no reiniciar el carrusel del diálogo.
     setDialogStartIndex(index);
+    setDialogImageIndex(index);
     setIsOpen(true);
   };
 
@@ -226,6 +241,17 @@ export const AppProyectoPrincipal = () => {
             </>
           )}
         </Carousel>
+
+        <div className="flex items-start justify-between gap-4 px-1 sm:px-2">
+          <p className="text-muted-foreground min-h-6 text-sm leading-6">
+            {project.imageCaptions?.[dialogImageIndex] ?? ""}
+          </p>
+          {images.length > 1 && (
+            <span className="text-muted-foreground/80 shrink-0 text-xs leading-6 tabular-nums">
+              {dialogImageIndex + 1} / {images.length}
+            </span>
+          )}
+        </div>
       </DialogContent>
     </Dialog>
   );
